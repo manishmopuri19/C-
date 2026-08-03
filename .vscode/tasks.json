@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe build active file",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "compiler: C:/msys64/ucrt64/bin/g++.exe"
+        },
+        {
+            "label": "Build and Run",
+            "type": "shell",
+            "command": "C:/msys64/ucrt64/bin/g++.exe '${file}' -o '${fileDirname}/${fileBasenameNoExtension}.exe' -fdiagnostics-color=always -g; if ($?) { Write-Host ''; Write-Host '--- Program Output ---' -ForegroundColor Cyan; & '${fileDirname}/${fileBasenameNoExtension}.exe' }",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                },
+                "cwd": "${fileDirname}"
+            },
+            "presentation": {
+                "echo": false,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": ["$gcc"],
+            "group": "test"
+        }
+    ]
+}
